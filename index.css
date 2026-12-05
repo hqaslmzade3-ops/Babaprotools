@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #010206;
+  color: #f2f7ff;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(0, 240, 255, 0.35);
+  color: #f5f8ff;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #010206;
+}
+*::-webkit-scrollbar-thumb {
+  background: #0e3a52;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #00f0ff55;
+}
+
+h1,
+.section-title {
+  font-family: 'Oxanium Variable', 'Oxanium', 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+}
+@layer components {
+  .glass-card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(10, 16, 28, 0.92), rgba(3, 6, 12, 0.9));
+    border: 1px solid rgba(0, 240, 255, 0.14);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.05), 0 18px 50px -24px rgba(0, 240, 255, 0.25);
+  }
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.8), rgba(255, 43, 214, 0.6), transparent);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  .neon-border {
+    border: 1px solid rgba(0, 240, 255, 0.55);
+    box-shadow: 0 0 22px rgba(0, 240, 255, 0.22), inset 0 0 22px rgba(0, 240, 255, 0.06);
+  }
+  .neon-text {
+    background: linear-gradient(90deg, #00f0ff, #8b5cf6 55%, #ff2bd6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.35));
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-neon focus:outline-none focus-visible:ring-2 focus-visible:ring-neon focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:shadow-none;
+    background: linear-gradient(110deg, #0891b2 0%, #7c3aed 60%, #c026d3 100%);
+    border: 1px solid rgba(0, 240, 255, 0.45);
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-black/50 px-5 py-2.5 text-sm font-semibold text-ink transition-all duration-200 hover:border-neon/70 hover:text-neon hover:shadow-neonSoft focus:outline-none focus-visible:ring-2 focus-visible:ring-neon;
+  }
+  .input-dark {
+    @apply w-full rounded-xl border border-line bg-black/60 px-4 py-2.5 text-sm text-ink placeholder-muted/60 outline-none transition-colors focus:border-neon focus:ring-1 focus:ring-neon;
+  }
+  .section-title {
+    @apply text-2xl font-extrabold tracking-tight text-ink sm:text-3xl;
+  }
+}
+
+/* ---------- BaBaPro Tools hub animations ---------- */
+@keyframes flowDash {
+  to { stroke-dashoffset: -32; }
+}
+@keyframes ringPulse {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+.flow-line {
+  stroke-dasharray: 6 10;
+  animation: flowDash 1.1s linear infinite;
+}
+.flow-line-rev {
+  stroke-dasharray: 6 10;
+  animation: flowDash 1.1s linear infinite reverse;
+}
+.ring-pulse {
+  animation: ringPulse 2.8s ease-out infinite;
+}
+.ring-pulse-late {
+  animation: ringPulse 2.8s ease-out 1.4s infinite;
+}
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+.neon-shimmer {
+  background: linear-gradient(100deg, #00f0ff 0%, #8b5cf6 35%, #ff2bd6 55%, #00f0ff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+  filter: drop-shadow(0 0 18px rgba(0, 240, 255, 0.3));
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-line, .flow-line-rev, .ring-pulse, .ring-pulse-late, .floaty, .neon-shimmer { animation: none; }
+}
